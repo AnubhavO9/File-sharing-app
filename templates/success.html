@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Generated</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        img {
+            margin: 15px 0;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            background: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e7e34;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>✅ Upload Successful</h2>
+
+    <p>Scan QR to download file</p>
+
+    <img src="/qr/{{ filename }}" width="200">
+
+    <br>
+
+    <a href="/qr/{{ filename }}" download>
+        <button>Download QR</button>
+    </a>
+
+    <a href="/download/{{ filename }}">
+        <button>Download File</button>
+    </a>
+
+    <p>Share Link:</p>
+
+    <input type="text" value="{{ request.host_url }}download/{{ filename }}" readonly>
+
+    <button onclick="copyLink()">Copy Link</button>
+
+    <br><br>
+
+    <a href="/">⬅ Back</a>
+
+</div>
+
+<script>
+function copyLink() {
+    const input = document.querySelector("input");
+    input.select();
+    document.execCommand("copy");
+    alert("Link copied!");
+}
+</script> 
+
+</body>
+</html>
